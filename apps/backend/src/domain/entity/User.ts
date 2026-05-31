@@ -69,8 +69,16 @@ export default class User {
         return this._password.value;
     }
 
+    set password(value: UserPassword) {
+        this._password = value;
+    }
+
     get email(): string {
         return this._email.value;
+    }
+
+    set email(value: UserEmail) {
+        this._email = value;
     }
 
     toJSON(){
