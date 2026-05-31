@@ -22,13 +22,13 @@ describe("Note", () => {
         it('No debería permitir caracteres especiales', () => {
             assert.throws(() => {
                 note.title = "test$";
-            }, BadRequestException)
+            }, (e) => e instanceof BadRequestException)
         });
 
         it('No debería permitir mas de 16 caracteres', () => {
             assert.throws(() => {
                 note.title = "a".repeat(17);
-            }, BadRequestException)
+            }, (e) => e instanceof BadRequestException)
         })
 
         it('Debería permitir cambiar de titulo', () => {
@@ -36,7 +36,7 @@ describe("Note", () => {
         });
     })
 
-    describe("content",()=>{
+    describe("content", () => {
         it("Debería permitir cambiar de contenido", () => {
             note.content = "test2";
         })
@@ -45,7 +45,7 @@ describe("Note", () => {
             const longContent = "a".repeat(256);
             assert.throws(() => {
                 note.content = longContent;
-            }, BadRequestException)
+            }, (e) => e instanceof BadRequestException)
         });
     })
 })

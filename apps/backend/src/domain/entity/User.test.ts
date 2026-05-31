@@ -1,7 +1,7 @@
 import {beforeEach, describe, it} from "node:test";
 import User, {UserEmail, UserPassword} from "./User";
 import assert from "node:assert";
-import {BadRequestException} from "../../shared/exceptions";
+import {BadRequestException, NotFoundException} from "../../shared/exceptions";
 
 describe("User", () => {
     let user: User
@@ -27,7 +27,7 @@ describe("User", () => {
         it('No debería permitir un email invalido', () => {
             assert.throws(() => {
                 user.email = UserEmail.create("user@domain")
-            }, BadRequestException)
+            }, (e) => e instanceof BadRequestException)
         });
 
         it('Debería poder cargarse sin validar', () => {
@@ -45,33 +45,33 @@ describe("User", () => {
         });
 
         it('Debe tener al menos una minuscula', () => {
-            assert.throws(()=>{
+            assert.throws(() => {
                 user.password = UserPassword.create("A@123456")
-            })
+            }, (e) => e instanceof BadRequestException)
         });
 
         it('Debe tener al menos una mayuscula', () => {
-            assert.throws(()=>{
+            assert.throws(() => {
                 user.password = UserPassword.create("a@123456")
-            })
+            }, (e) => e instanceof BadRequestException)
         });
 
         it('Debe tener al menos un simbolo', () => {
-            assert.throws(()=>{
+            assert.throws(() => {
                 user.password = UserPassword.create("aA123456")
-            })
+            }, (e) => e instanceof BadRequestException)
         });
 
         it('Debe tener al menos un numero', () => {
-            assert.throws(()=>{
+            assert.throws(() => {
                 user.password = UserPassword.create("aA@babcd")
-            })
+            }, (e) => e instanceof BadRequestException)
         });
 
         it('Debe tener al menos 8 caracteres', () => {
-            assert.throws(()=>{
+            assert.throws(() => {
                 user.password = UserPassword.create("aA@1234")
-            })
+            }, (e) => e instanceof BadRequestException)
         });
     })
 })
