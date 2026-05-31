@@ -4,7 +4,7 @@ import Note from "../../domain/entity/Note";
 import assert from "node:assert";
 import NoteListUseCase from "./Note.list.useCase";
 
-describe("Note.detail", () => {
+describe("Note.list", () => {
     let noteListUseCase: NoteListUseCase
 
     const findByUserIdMock = mock.fn<NoteRepositoryInterface["findByUserId"]>()
