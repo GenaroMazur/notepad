@@ -1,12 +1,12 @@
-import {BadRequestException, ServerError} from "../../shared/exceptions";
+import {BadRequestException} from "../../shared/exceptions";
 
 interface UserProps {
-    id: string;
+    id?: string;
     email: UserEmail;
     password: UserPassword;
-    createdAt: Date;
-    updatedAt: Date;
-    deletedAt: Date | null;
+    createdAt?: Date;
+    updatedAt?: Date;
+    deletedAt?: Date | null;
 }
 
 export class UserPassword {
@@ -34,7 +34,8 @@ export class UserPassword {
 export class UserEmail {
     private static readonly REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-    private constructor(public readonly value: string) {}
+    private constructor(public readonly value: string) {
+    }
 
     static create(email: string): UserEmail {
         if (!UserEmail.REGEX.test(email))
@@ -54,15 +55,15 @@ export default class User {
     private _password: UserPassword;
     createdAt: Date;
     updatedAt: Date;
-    deletedAt: Date | null;
+    deletedAt: Date | null = null;
 
     constructor(user: UserProps) {
-        this.id = user.id;
+        if (user.id) this.id = user.id;
         this._email = user.email;
         this._password = user.password;
-        this.createdAt = user.createdAt;
-        this.updatedAt = user.updatedAt;
-        this.deletedAt = user.deletedAt;
+        if (user.createdAt) this.createdAt = user.createdAt;
+        if (user.updatedAt) this.updatedAt = user.updatedAt;
+        if (user.deletedAt) this.deletedAt = user.deletedAt;
     }
 
     get password(): string {
@@ -81,7 +82,7 @@ export default class User {
         this._email = value;
     }
 
-    toJSON(){
+    toJSON() {
         return {
             id: this.id,
             email: this.email,

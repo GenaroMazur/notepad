@@ -1,4 +1,5 @@
 export default interface HashingStrategy {
-    hash(password: string): string;
-    compare(password: string, hash: string): boolean;
+    hash(password: string): Promise<string>;
+
+    compare(password: string, hash: string): Promise<boolean>;
 }
